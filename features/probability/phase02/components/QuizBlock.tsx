@@ -11,10 +11,13 @@ const levelLabel: Record<Phase02QuizQuestion["level"], string> = {
   comprehensive: "综合题",
 };
 
+/** 练习题展示不需要 verify 字段（verify 仅供验证脚本使用） */
+export type QuizBlockQuestion = Omit<Phase02QuizQuestion, "verify">;
+
 const optionLetters = ["A", "B", "C", "D", "E"];
 
 interface QuizBlockProps {
-  exercises: Phase02QuizQuestion[];
+  exercises: QuizBlockQuestion[];
 }
 
 export function QuizBlock({ exercises }: QuizBlockProps) {

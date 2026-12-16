@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { ChevronLeft } from "lucide-react";
 import { lessons } from "@/features/probability/data/lessons";
 import { formatLessonId } from "@/features/probability/utils/lessonHelpers";
-import { PHASE02_STAGE_TITLE, PHASE02_TOC } from "../types";
+import { PHASE02_STAGE_TITLE, PHASE02_TOC, type Phase02TocItem } from "../types";
 import { LessonNav2 } from "./LessonNav2";
 
 interface CourseLayout2Props {
@@ -12,6 +12,10 @@ interface CourseLayout2Props {
   english: string;
   question: string;
   children: ReactNode;
+  /** 以下为可选参数：默认保持阶段二（第 11—20 课目录）的显示 */
+  stageTitle?: string;
+  stageLessonIds?: number[];
+  toc?: Phase02TocItem[];
 }
 
 export function CourseLayout2({
@@ -20,8 +24,13 @@ export function CourseLayout2({
   english,
   question,
   children,
+  stageTitle = PHASE02_STAGE_TITLE,
+  stageLessonIds,
+  toc = PHASE02_TOC,
 }: CourseLayout2Props) {
-  const stageLessons = lessons.filter((lesson) => lesson.stageId === 2);
+  const stageLessons = stageLessonIds
+    ? lessons.filter((lesson) => stageLessonIds.includes(lesson.id))
+    : lessons.filter((lesson) => lesson.stageId === 2);
 
   return (
     <div className="mx-auto max-w-[1200px] px-4 py-6 sm:px-6 lg:px-8">
@@ -34,7 +43,7 @@ export function CourseLayout2({
           <ChevronLeft className="h-4 w-4" />
           返回课程目录
         </Link>
-        <span className="font-medium text-[#0F172A]">{PHASE02_STAGE_TITLE}</span>
+        <span className="font-medium text-[#0F172A]">{stageTitle}</span>
         <span className="rounded-md bg-[#EFF6FF] px-2 py-1 text-xs font-semibold text-[#1D4ED8]">
           第 {formatLessonId(lessonId)} 课 / 100 课
         </span>
@@ -59,7 +68,7 @@ export function CourseLayout2({
         </p>
 
         <nav
-          aria-label="阶段二课程"
+          aria-label={`${stageTitle}课程`}
           className="mt-4 flex gap-2 overflow-x-auto pb-1"
         >
           {stageLessons.map((lesson) => {
@@ -93,7 +102,7 @@ export function CourseLayout2({
           <div className="sticky top-24 rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-sm">
             <h2 className="mb-3 text-sm font-semibold text-[#0F172A]">本课目录</h2>
             <ul className="space-y-1">
-              {PHASE02_TOC.map((item) => (
+              {toc.map((item) => (
                 <li key={item.id}>
                   <a
                     href={`#${item.id}`}

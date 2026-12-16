@@ -31,7 +31,9 @@ export function KnowledgeBlockView({ block, index }: KnowledgeBlockViewProps) {
           <p className="font-medium text-[#0F172A]">术语解释</p>
           {block.terms.map((term) => (
             <div key={term.term} className="leading-6">
-              <dt className="inline font-semibold text-[#2563EB]">{term.term}：</dt>
+              <dt className="inline font-semibold text-[#2563EB]">
+                <RichText text={term.term} />：
+              </dt>
               <dd className="inline text-[#475569]">
                 <RichText text={term.meaning} />
               </dd>
@@ -43,7 +45,7 @@ export function KnowledgeBlockView({ block, index }: KnowledgeBlockViewProps) {
       {block.steps ? (
         <div className="rounded-lg border border-[#BBF7D0] bg-[#F0FDF4] p-3">
           <p className="mb-2 text-sm font-semibold text-[#166534]">
-            {block.steps.title}
+            <RichText text={block.steps.title} />
           </p>
           <ol className="space-y-1.5 text-sm leading-7 text-[#14532D]">
             {block.steps.lines.map((line, lineIndex) => (

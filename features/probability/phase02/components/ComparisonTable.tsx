@@ -25,7 +25,7 @@ export function ComparisonTable({ data }: ComparisonTableProps) {
                   scope="col"
                   className="border-b border-[#BFDBFE] px-3 py-2.5 font-semibold text-[#1D4ED8]"
                 >
-                  {header}
+                  <RichText text={header} />
                 </th>
               ))}
             </tr>
