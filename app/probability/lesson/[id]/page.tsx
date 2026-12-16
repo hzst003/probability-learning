@@ -1,0 +1,89 @@
+import type { Metadata } from "next";
+import { Suspense } from "react";
+import { notFound } from "next/navigation";
+import { LessonLayout } from "@/features/probability/components/LessonLayout";
+import { CourseView as Phase01CourseView } from "@/features/probability/phase01/CourseView";
+import { isPhase02LessonId } from "@/features/probability/phase02/data";
+import { CourseView2 as Phase02CourseView } from "@/features/probability/phase02/CourseView2";
+import {
+  formatLessonId,
+  getAllLessonRouteParams,
+  getLessonByRouteId,
+  getStageForLesson,
+} from "@/features/probability/utils/lessonHelpers";
+
+interface LessonPageProps {
+  params: Promise<{ id: string }>;
+}
+
+export function generateStaticParams() {
+  return getAllLessonRouteParams();
+}
+
+export async function generateMetadata({
+  params,
+}: LessonPageProps): Promise<Metadata> {
+  const { id } = await params;
+  const lesson = getLessonByRouteId(id);
+
+  if (!lesson) {
+    return {
+      title: "课程未找到",
+    };
+  }
+
+  return {
+    title: `第 ${formatLessonId(lesson.id)} 课：${lesson.title}`,
+    description: lesson.realProblem,
+  };
+}
+
+function LessonFallback() {
+  return (
+    <div className="mx-auto w-full max-w-[960px] px-4 py-16 sm:px-6 lg:px-8">
+      <div className="h-8 w-40 animate-pulse rounded-lg bg-[#E2E8F0]" />
+      <div className="mt-6 h-10 w-2/3 animate-pulse rounded-lg bg-[#E2E8F0]" />
+      <div className="mt-8 space-y-4">
+        <div className="h-40 animate-pulse rounded-2xl bg-[#E2E8F0]" />
+        <div className="h-40 animate-pulse rounded-2xl bg-[#E2E8F0]" />
+        <div className="h-40 animate-pulse rounded-2xl bg-[#E2E8F0]" />
+      </div>
+    </div>
+  );
+}
+
+async function LessonContent({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const lesson = getLessonByRouteId(id);
+
+  if (!lesson) {
+    notFound();
+  }
+
+  if (id !== formatLessonId(lesson.id)) {
+    notFound();
+  }
+
+  const stage = getStageForLesson(lesson);
+  if (!stage) {
+    notFound();
+  }
+
+  if (lesson.stageId === 1) {
+    return <Phase01CourseView lessonId={lesson.id} />;
+  }
+
+  if (isPhase02LessonId(lesson.id)) {
+    return <Phase02CourseView lessonId={lesson.id} />;
+  }
+
+  return <LessonLayout lesson={lesson} stage={stage} />;
+}
+
+export default function LessonPage({ params }: LessonPageProps) {
+  return (
+    <Suspense fallback={<LessonFallback />}>
+      <LessonContent params={params} />
+    </Suspense>
+  );
+}

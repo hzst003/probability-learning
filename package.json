@@ -9,15 +9,26 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "d3": "^7.9.2",
+    "framer-motion": "^15.0.2",
+    "katex": "^0.19.1",
+    "lucide-react": "^1.92.0",
+    "mathjs": "^15.3.0",
     "next": "16.5.1",
+    "plotly.js": "^4.3.1",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "react-katex": "^3.1.0",
+    "react-plotly.js": "^4.1.0",
+    "zustand": "^5.1.0"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
+    "@types/d3": "^7.4.3",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/react-plotly.js": "^2.6.4",
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
     "tailwindcss": "4.3.3",
