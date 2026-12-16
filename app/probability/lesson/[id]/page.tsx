@@ -7,6 +7,10 @@ import { isPhase02LessonId } from "@/features/probability/phase02/data";
 import { CourseView2 as Phase02CourseView } from "@/features/probability/phase02/CourseView2";
 import { isPhase03LessonId } from "@/features/probability/phase03/data";
 import { CourseView3 as Phase03CourseView } from "@/features/probability/phase03/CourseView3";
+import { isPhase04LessonId } from "@/features/probability/phase04/data";
+import { CourseView4 as Phase04CourseView } from "@/features/probability/phase04/CourseView4";
+import { isPhase05LessonId } from "@/features/probability/phase05/data";
+import { CourseView5 as Phase05CourseView } from "@/features/probability/phase05/CourseView5";
 import {
   formatLessonId,
   getAllLessonRouteParams,
@@ -73,6 +77,14 @@ async function LessonContent({ params }: { params: Promise<{ id: string }> }) {
 
   if (lesson.stageId === 1) {
     return <Phase01CourseView lessonId={lesson.id} />;
+  }
+
+  if (isPhase05LessonId(lesson.id)) {
+    return <Phase05CourseView lessonId={lesson.id} />;
+  }
+
+  if (isPhase04LessonId(lesson.id)) {
+    return <Phase04CourseView lessonId={lesson.id} />;
   }
 
   if (isPhase03LessonId(lesson.id)) {

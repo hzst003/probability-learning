@@ -16,6 +16,8 @@ interface CourseLayout2Props {
   stageTitle?: string;
   stageLessonIds?: number[];
   toc?: Phase02TocItem[];
+  /** 可选：传入后在大屏左侧显示该侧边栏，并隐藏右侧的“本课目录” */
+  sidebar?: ReactNode;
 }
 
 export function CourseLayout2({
@@ -27,6 +29,7 @@ export function CourseLayout2({
   stageTitle = PHASE02_STAGE_TITLE,
   stageLessonIds,
   toc = PHASE02_TOC,
+  sidebar,
 }: CourseLayout2Props) {
   const stageLessons = stageLessonIds
     ? lessons.filter((lesson) => stageLessonIds.includes(lesson.id))
@@ -92,13 +95,16 @@ export function CourseLayout2({
       </header>
 
       <div className="mt-5 flex gap-6">
+        {sidebar ? (
+          <aside className="hidden w-60 shrink-0 lg:block">{sidebar}</aside>
+        ) : null}
         <div className="min-w-0 flex-1">
           <div className="space-y-5">{children}</div>
           {/* 10. 课程导航 */}
           <LessonNav2 lessonId={lessonId} />
         </div>
 
-        <aside className="hidden w-48 shrink-0 xl:block">
+        <aside className={`hidden w-48 shrink-0 ${sidebar ? "" : "xl:block"}`}>
           <div className="sticky top-24 rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-sm">
             <h2 className="mb-3 text-sm font-semibold text-[#0F172A]">本课目录</h2>
             <ul className="space-y-1">
