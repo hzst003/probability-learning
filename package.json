@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:edgeone": "node scripts/build-edgeone.mjs",
     "start": "next start",
     "lint": "eslint"
   },
