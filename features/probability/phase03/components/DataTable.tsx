@@ -16,9 +16,9 @@ export function DataTable({ table }: DataTableProps) {
         <table className="w-full min-w-[420px] border-collapse text-left text-sm">
           <thead>
             <tr className="bg-[#EFF6FF]">
-              {table.headers.map((header) => (
+              {table.headers.map((header, headerIndex) => (
                 <th
-                  key={header}
+                  key={`${headerIndex}-${header}`}
                   scope="col"
                   className="border-b border-[#BFDBFE] px-3 py-2.5 font-semibold text-[#1D4ED8]"
                 >
