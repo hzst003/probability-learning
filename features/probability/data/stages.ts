@@ -35,7 +35,7 @@ export const stages: Stage[] = [
   },
   {
     id: 5,
-    title: "数学期望、方差与数字特征",
+    title: "数学期望与离散程度",
     description:
       "用期望、方差与相关系数刻画随机现象的中心位置与波动程度。",
     startLesson: 41,
