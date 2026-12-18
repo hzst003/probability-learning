@@ -1,3 +1,37 @@
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+a,
+button,
+summary,
+label,
+select,
+input[type="range"] {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* iOS Safari 会在聚焦字号小于 16px 的输入框时自动放大页面 */
+@media (pointer: coarse) {
+  input[type="number"],
+  input[type="text"],
+  input[type="search"],
+  input:not([type]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+/* 手机上多数网格只有一列 auto 轨道，子项默认的最小宽度会被宽表格或图表撑开，导致整页横向滚动 */
+@media (max-width: 639.98px) {
+  .probability-app .grid > * {
+    min-width: 0;
+  }
+}
+
 .lesson-formula-scroll {
   overflow-x: auto;
   max-width: 100%;

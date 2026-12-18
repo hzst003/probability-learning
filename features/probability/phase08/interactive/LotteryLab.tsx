@@ -90,7 +90,7 @@ export function LotteryLab() {
 
   return (
     <div className="space-y-5 rounded-2xl border border-[#BFDBFE] bg-[#F8FAFC] p-4 sm:p-5">
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         {/* 左：参数 */}
         <div className="space-y-4">
           <div className="grid grid-cols-2 gap-3 rounded-xl border border-[#E2E8F0] bg-white p-3">

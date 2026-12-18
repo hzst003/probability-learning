@@ -203,7 +203,7 @@ export function VarianceLab() {
 
   return (
     <div className="space-y-5 rounded-2xl border border-[#BFDBFE] bg-[#F8FAFC] p-4 sm:p-5">
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
         <div className="space-y-4">
           <div className="space-y-2">
             <p className="text-sm font-semibold text-[#0F172A]">每条生产线的产品数量</p>

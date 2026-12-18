@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { ChevronLeft } from "lucide-react";
 import { lessons } from "@/features/probability/data/lessons";
+import { MobileLessonToc } from "@/features/probability/components/MobileLessonToc";
 import { formatLessonId } from "@/features/probability/utils/lessonHelpers";
 import { PHASE02_STAGE_TITLE, PHASE02_TOC, type Phase02TocItem } from "../types";
 import { LessonNav2 } from "./LessonNav2";
@@ -36,43 +37,48 @@ export function CourseLayout2({
     : lessons.filter((lesson) => lesson.stageId === 2);
 
   return (
-    <div className="mx-auto max-w-[1200px] px-4 py-6 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-[1200px] px-3 pt-4 pb-20 sm:px-6 sm:py-6 lg:px-8">
       {/* 1. 顶部导航 */}
-      <div className="flex flex-col gap-2 rounded-xl border border-[#E2E8F0] bg-white px-4 py-3 text-sm shadow-sm sm:flex-row sm:items-center sm:justify-between">
-        <Link
-          href="/probability#courses"
-          className="inline-flex items-center gap-1 font-medium text-[#2563EB] hover:text-[#1D4ED8]"
-        >
-          <ChevronLeft className="h-4 w-4" />
-          返回课程目录
-        </Link>
-        <span className="font-medium text-[#0F172A]">{stageTitle}</span>
-        <span className="rounded-md bg-[#EFF6FF] px-2 py-1 text-xs font-semibold text-[#1D4ED8]">
+      <div className="flex flex-col gap-1.5 rounded-xl border border-[#E2E8F0] bg-white px-3 py-2.5 text-sm shadow-sm sm:flex-row sm:items-center sm:justify-between sm:gap-2 sm:px-4 sm:py-3">
+        <div className="flex items-center justify-between gap-2">
+          <Link
+            href="/probability#courses"
+            className="-mx-1 inline-flex min-h-10 items-center gap-1 rounded-lg px-1 font-medium text-[#2563EB] hover:text-[#1D4ED8]"
+          >
+            <ChevronLeft className="h-4 w-4" />
+            返回课程目录
+          </Link>
+          <span className="shrink-0 rounded-md bg-[#EFF6FF] px-2 py-1 text-xs font-semibold text-[#1D4ED8] sm:hidden">
+            第 {formatLessonId(lessonId)} 课 / 100 课
+          </span>
+        </div>
+        <span className="text-[13px] leading-5 font-medium text-[#475569] sm:text-sm sm:text-[#0F172A]">{stageTitle}</span>
+        <span className="hidden rounded-md bg-[#EFF6FF] px-2 py-1 text-xs font-semibold text-[#1D4ED8] sm:inline">
           第 {formatLessonId(lessonId)} 课 / 100 课
         </span>
       </div>
 
       {/* 2. 课程标题 */}
-      <header className="mt-5 rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-sm sm:p-6">
-        <div className="flex flex-wrap items-center gap-3">
-          <span className="inline-flex h-10 min-w-10 items-center justify-center rounded-xl bg-[#2563EB] px-3 text-sm font-semibold text-white">
+      <header className="mt-3 rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-sm sm:mt-5 sm:p-6">
+        <div className="flex items-center gap-3">
+          <span className="inline-flex h-10 min-w-10 shrink-0 items-center justify-center rounded-xl bg-[#2563EB] px-3 text-sm font-semibold text-white">
             {formatLessonId(lessonId)}
           </span>
           <div className="min-w-0">
-            <h1 className="text-2xl font-semibold tracking-tight text-[#0F172A] sm:text-3xl">
+            <h1 className="text-xl leading-tight font-semibold tracking-tight text-[#0F172A] sm:text-3xl">
               {title}
             </h1>
-            <p className="text-sm text-[#64748B]">{english}</p>
+            <p className="mt-0.5 text-xs text-[#64748B] sm:text-sm">{english}</p>
           </div>
         </div>
-        <p className="mt-4 rounded-xl bg-[#F8FAFC] px-4 py-3 text-[15px] leading-7 text-[#334155]">
+        <p className="mt-3 rounded-xl bg-[#F8FAFC] px-3 py-2.5 text-[15px] leading-7 text-[#334155] sm:mt-4 sm:px-4 sm:py-3">
           <span className="font-semibold text-[#2563EB]">本课要解决的问题：</span>
           {question}
         </p>
 
         <nav
           aria-label={`${stageTitle}课程`}
-          className="mt-4 flex gap-2 overflow-x-auto pb-1"
+          className="-mx-4 mt-3 flex snap-x gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:mt-4 sm:px-0"
         >
           {stageLessons.map((lesson) => {
             const active = lesson.id === lessonId;
@@ -81,7 +87,7 @@ export function CourseLayout2({
                 key={lesson.id}
                 href={lesson.route}
                 aria-current={active ? "page" : undefined}
-                className={`shrink-0 rounded-lg px-3 py-1.5 text-xs font-medium transition ${
+                className={`shrink-0 snap-start rounded-lg px-3 py-2 text-xs font-medium transition sm:py-1.5 ${
                   active
                     ? "bg-[#2563EB] text-white"
                     : "bg-[#F1F5F9] text-[#475569] hover:bg-[#EFF6FF] hover:text-[#2563EB]"
@@ -94,12 +100,12 @@ export function CourseLayout2({
         </nav>
       </header>
 
-      <div className="mt-5 flex gap-6">
+      <div className="mt-3 flex gap-6 sm:mt-5">
         {sidebar ? (
           <aside className="hidden w-60 shrink-0 lg:block">{sidebar}</aside>
         ) : null}
         <div className="min-w-0 flex-1">
-          <div className="space-y-5">{children}</div>
+          <div className="space-y-3 sm:space-y-5">{children}</div>
           {/* 10. 课程导航 */}
           <LessonNav2 lessonId={lessonId} />
         </div>
@@ -122,6 +128,7 @@ export function CourseLayout2({
           </div>
         </aside>
       </div>
+      <MobileLessonToc items={toc} hideClassName={sidebar ? "lg:hidden" : "xl:hidden"} />
     </div>
   );
 }

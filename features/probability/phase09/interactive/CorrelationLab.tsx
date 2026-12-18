@@ -155,7 +155,7 @@ export function CorrelationLab() {
         </Notice>
       ) : null}
 
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
         <div className="space-y-2">
           <p className="text-sm font-semibold text-[#0F172A]">散点图：横轴设备 A 产量，纵轴设备 B 产量（可拖动点）</p>
           <PairScatter

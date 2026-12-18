@@ -10,7 +10,7 @@ export function HeroSection() {
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.35, ease: "easeOut" }}
-      className="rounded-2xl border border-[#E2E8F0] bg-white px-6 py-10 shadow-sm sm:px-10 sm:py-14"
+      className="rounded-2xl border border-[#E2E8F0] bg-white px-5 py-8 shadow-sm sm:px-10 sm:py-14"
     >
       <p className="text-sm font-medium tracking-wide text-[#2563EB]">
         Light Mathematics Lab

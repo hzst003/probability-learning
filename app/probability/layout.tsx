@@ -14,7 +14,7 @@ export default function ProbabilityLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex min-h-full flex-col bg-[#F8FAFC] text-[#0F172A]">
+    <div className="probability-app flex min-h-full flex-col bg-[#F8FAFC] text-[#0F172A]">
       <AppHeader />
       <main className="flex-1">{children}</main>
       <AppFooter />

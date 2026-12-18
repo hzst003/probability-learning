@@ -99,7 +99,7 @@ export function VarianceErrorLab() {
 
   return (
     <div className="space-y-5 rounded-2xl border border-[#BFDBFE] bg-[#F8FAFC] p-4 sm:p-5">
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <div className="space-y-3 rounded-xl border border-[#BFDBFE] bg-white p-3">
           <p className="flex items-center gap-2 text-sm font-semibold text-[#0F172A]">
             <span className="inline-block h-3 w-3 rounded-full" style={{ background: COLOR_A }} />

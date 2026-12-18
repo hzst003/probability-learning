@@ -23,7 +23,7 @@ export function DiscreteContinuousCompare() {
 
   return (
     <div className="grid gap-4 lg:grid-cols-2">
-      <section className="space-y-3 rounded-xl border border-[#BFDBFE] bg-[#F8FBFF] p-3">
+      <section className="min-w-0 space-y-3 rounded-xl border border-[#BFDBFE] bg-[#F8FBFF] p-3">
         <h4 className="text-sm font-semibold text-[#1D4ED8]">离散型：一天出现的故障次数 X</h4>
         <DistChart
           labels={labels}
@@ -47,7 +47,7 @@ export function DiscreteContinuousCompare() {
         </Notice>
       </section>
 
-      <section className="space-y-3 rounded-xl border border-[#BBF7D0] bg-[#F7FEF9] p-3">
+      <section className="min-w-0 space-y-3 rounded-xl border border-[#BBF7D0] bg-[#F7FEF9] p-3">
         <h4 className="text-sm font-semibold text-[#166534]">连续型：产品重量 Y（克）</h4>
         <DensityChart
           model={model}

@@ -15,16 +15,16 @@ export const metadata: Metadata = {
 
 export default function ProbabilityHomePage() {
   return (
-    <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-[1440px] px-3 py-5 sm:px-6 sm:py-8 lg:px-8">
       <div className="flex gap-8">
         <AppSidebar />
-        <div className="min-w-0 flex-1 space-y-10">
+        <div className="min-w-0 flex-1 space-y-6 sm:space-y-10">
           <HeroSection />
           <StatisticsOverview />
           <StageGrid />
           <section
             id="lab"
-            className="rounded-2xl border border-[#E2E8F0] bg-white px-6 py-8 shadow-sm"
+            className="rounded-2xl border border-[#E2E8F0] bg-white px-5 py-6 shadow-sm sm:px-6 sm:py-8"
           >
             <h2 className="text-xl font-semibold text-[#0F172A]">实验室</h2>
             <p className="mt-2 max-w-3xl text-sm leading-7 text-[#64748B]">

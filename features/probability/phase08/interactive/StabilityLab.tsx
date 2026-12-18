@@ -117,7 +117,7 @@ export function StabilityLab() {
 
   return (
     <div className="space-y-5 rounded-2xl border border-[#BFDBFE] bg-[#F8FAFC] p-4 sm:p-5">
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <div className="space-y-4">
           <div className="space-y-3 rounded-xl border border-[#E2E8F0] bg-white p-3">
             <p className="text-sm font-semibold text-[#0F172A]">① 生产状态（目标长度固定为 100 mm）</p>

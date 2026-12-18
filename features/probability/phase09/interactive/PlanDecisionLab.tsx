@@ -130,7 +130,7 @@ export function PlanDecisionLab() {
 
   return (
     <div className="space-y-6 rounded-2xl border border-[#BFDBFE] bg-[#F8FAFC] p-4 sm:p-5">
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
         <div className="space-y-3 rounded-xl border border-[#E2E8F0] bg-white p-3">
           <NumberField label="合格品销售单价" value={price} min={1} max={500} unit="元/件" onCommit={setPrice} rangeMessage="请输入 1~500 的数" hint="不合格品按 0 元处理；三个方案使用同一个单价。" />
           <ActionButton

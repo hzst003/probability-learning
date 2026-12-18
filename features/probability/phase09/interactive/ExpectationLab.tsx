@@ -94,7 +94,7 @@ export function ExpectationLab() {
         </div>
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
         <div className="rounded-xl border border-[#E2E8F0] bg-white p-3">
           <NumberField label="每天固定运营成本" value={p.fixedCost} min={0} max={100000} unit="元/天" onCommit={(v) => update("fixedCost", v)} rangeMessage="请输入 0~100000 的数" />
         </div>

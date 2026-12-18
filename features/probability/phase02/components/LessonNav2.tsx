@@ -12,7 +12,7 @@ export function LessonNav2({ lessonId }: LessonNav2Props) {
   return (
     <nav
       aria-label="课程导航"
-      className="mt-8 grid gap-3 border-t border-[#E2E8F0] pt-6 sm:grid-cols-3"
+      className="mt-6 grid grid-cols-2 gap-2 border-t border-[#E2E8F0] pt-5 sm:mt-8 sm:grid-cols-3 sm:gap-3 sm:pt-6"
     >
       {previous ? (
         <Link
@@ -32,7 +32,7 @@ export function LessonNav2({ lessonId }: LessonNav2Props) {
 
       <Link
         href="/probability#courses"
-        className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-4 py-3 text-sm font-medium text-[#475569] ring-1 ring-[#E2E8F0] transition hover:bg-[#EFF6FF] hover:text-[#2563EB]"
+        className="order-last col-span-2 inline-flex items-center justify-center gap-2 rounded-xl bg-white px-4 py-3 text-sm font-medium text-[#475569] ring-1 ring-[#E2E8F0] transition hover:bg-[#EFF6FF] hover:text-[#2563EB] sm:order-none sm:col-span-1"
       >
         <LayoutGrid className="h-4 w-4" />
         返回课程目录

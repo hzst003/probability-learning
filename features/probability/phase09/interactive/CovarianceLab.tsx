@@ -133,7 +133,7 @@ export function CovarianceLab() {
         本课使用总体协方差（分母 N，把这 {n} 天当作全部数据）。如果这几天只是从更长的时间里抽取的样本，通常使用样本协方差（分母 n−1），两者数值不同，不能混用。协方差的单位是“瓶·包”。
       </p>
 
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
         <div className="space-y-2">
           <p className="text-sm font-semibold text-[#0F172A]">数据表格（可编辑）：平均值 → 偏差 → 偏差乘积</p>
           <div className="max-h-[520px] overflow-auto rounded-xl border border-[#E2E8F0] bg-white">

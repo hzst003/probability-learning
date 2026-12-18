@@ -88,7 +88,7 @@ export function RegionSelector() {
         ) : null}
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <div className="space-y-2 rounded-xl border border-[#E2E8F0] bg-white p-3">
           <h4 className="text-sm font-semibold text-[#0F172A]">图 1：二维散点图与选中区域（橙色 = X≤x 且 Y≤y）</h4>
           <RegionPlane
