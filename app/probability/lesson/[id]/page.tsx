@@ -19,6 +19,22 @@ import { isPhase08LessonId } from "@/features/probability/phase08/data";
 import { CourseView8 as Phase08CourseView } from "@/features/probability/phase08/CourseView8";
 import { isPhase09LessonId } from "@/features/probability/phase09/data";
 import { CourseView9 as Phase09CourseView } from "@/features/probability/phase09/CourseView9";
+import { isPhase10LessonId } from "@/features/probability/phase10/data";
+import { CourseView10 as Phase10CourseView } from "@/features/probability/phase10/CourseView10";
+import { isPhase11LessonId } from "@/features/probability/phase11/data";
+import { CourseView11 as Phase11CourseView } from "@/features/probability/phase11/CourseView11";
+import { isPhase12LessonId } from "@/features/probability/phase12/data";
+import { CourseView12 as Phase12CourseView } from "@/features/probability/phase12/CourseView12";
+import { isPhase13LessonId } from "@/features/probability/phase13/data";
+import { CourseView13 as Phase13CourseView } from "@/features/probability/phase13/CourseView13";
+import { isPhase14LessonId } from "@/features/probability/phase14/data";
+import { CourseView14 as Phase14CourseView } from "@/features/probability/phase14/CourseView14";
+import { isPhase15LessonId } from "@/features/probability/phase15/data";
+import { CourseView15 as Phase15CourseView } from "@/features/probability/phase15/CourseView15";
+import { isPhase16LessonId } from "@/features/probability/phase16/data";
+import { CourseView16 as Phase16CourseView } from "@/features/probability/phase16/CourseView16";
+import { isPhase17LessonId } from "@/features/probability/phase17/data";
+import { CourseView17 as Phase17CourseView } from "@/features/probability/phase17/CourseView17";
 import {
   formatLessonId,
   getAllLessonRouteParams,
@@ -85,6 +101,38 @@ async function LessonContent({ params }: { params: Promise<{ id: string }> }) {
 
   if (lesson.stageId === 1) {
     return <Phase01CourseView lessonId={lesson.id} />;
+  }
+
+  if (isPhase17LessonId(lesson.id)) {
+    return <Phase17CourseView lessonId={lesson.id} />;
+  }
+
+  if (isPhase16LessonId(lesson.id)) {
+    return <Phase16CourseView lessonId={lesson.id} />;
+  }
+
+  if (isPhase15LessonId(lesson.id)) {
+    return <Phase15CourseView lessonId={lesson.id} />;
+  }
+
+  if (isPhase14LessonId(lesson.id)) {
+    return <Phase14CourseView lessonId={lesson.id} />;
+  }
+
+  if (isPhase13LessonId(lesson.id)) {
+    return <Phase13CourseView lessonId={lesson.id} />;
+  }
+
+  if (isPhase12LessonId(lesson.id)) {
+    return <Phase12CourseView lessonId={lesson.id} />;
+  }
+
+  if (isPhase11LessonId(lesson.id)) {
+    return <Phase11CourseView lessonId={lesson.id} />;
+  }
+
+  if (isPhase10LessonId(lesson.id)) {
+    return <Phase10CourseView lessonId={lesson.id} />;
   }
 
   if (isPhase09LessonId(lesson.id)) {
